@@ -2,7 +2,10 @@ package sif.database;
 
 import java.sql.*;
 
-public class ConnectDatabase extends DatabaseInfo
+
+
+//here DatabaseInfo class stores your database credentials ,in case you can ignore this and directly use your url,root,password to create connection
+public class ConnectDatabase extends DatabaseInfo                       
 {
 	private static Statement userStmt,productStmt,salesDetailStmt;
 	private static Connection con;
