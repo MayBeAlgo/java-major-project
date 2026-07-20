@@ -11,7 +11,7 @@ public class UserDAO
 	private List<String> userRecord;
 	ResultSetAbstraction rsa = new ResultSetAbstraction();
 	
-	private static final String userTableName = "login_credentials";
+	private static final String userTableName = "a_user_details";
 	private static final int usernameIndex = 2;
 	private static final int userroleIndex = 3;
 	private static boolean recordFound;

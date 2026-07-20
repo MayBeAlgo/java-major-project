@@ -117,7 +117,7 @@ public class MainWindow extends LoginInterface implements ActionListener
 			}
 			}catch(Exception e3)
 			{
-				System.out.println(e);
+				e3.printStackTrace();
 			}
 		}
 	}

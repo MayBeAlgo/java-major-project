@@ -2,7 +2,7 @@ package sif.gui;
 
 import swingitems.GetContainers;
 import swingitems.GetComponents;
-import sif.gui.UserWindowTemplate;
+import sif.gui.*;
 import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
@@ -13,9 +13,12 @@ public class AdminWindow extends UserWindowTemplate implements ActionListener
 {
 	GetComponents gp = new GetComponents();
 	GetContainers gc = new GetContainers();
+	
 	//option panel references 
 	private GeneralModule generalModule;
 	private InventoryModule inventoryModule;
+	private UserManagementModule userManagementModule;
+	
 	
 	//adminwindow elements
 	JFrame adminDashBoard;
@@ -36,7 +39,7 @@ public class AdminWindow extends UserWindowTemplate implements ActionListener
 	final int COMP_HGHT = 32;
 	final int IMG_WDTH = 100;
 	final int IMG_HGHT = 100;
-	String profileIconPath = "E:GitProjects/src/minierpsystem/resources/images/profileImage.png";
+	String profileIconPath = "/images/profileImage.png";
 	
 	public AdminWindow()
 	{
@@ -143,8 +146,15 @@ public class AdminWindow extends UserWindowTemplate implements ActionListener
 		}
 		else if(selectedOption.equals("User management"))
 		{
-			//removeOtherFrames();
-			new UserManagementModule(this);
+			 if(userManagementModule ==null|| userManagementModule.getInternalFrame().isClosed())
+			 {
+				 userManagementModule = new UserManagementModule(this);
+				 userManagementModule.showOnFront();
+			 }
+			 else
+			 {
+				 userManagementModule.showOnFront();
+			 }
 		}
 		else if(selectedOption.equals("Inventory"))
 		{

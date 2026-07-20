@@ -2,7 +2,7 @@ package sif.database;
 
 public class DatabaseInfo
 {
-	private final String url = "jdbc:mysql://localhost:3306/test";
+	private static final String url = "jdbc:mysql://localhost:3306/test";
 	private final String user = "root";
 	private final String password = "Man02@09be";
 	

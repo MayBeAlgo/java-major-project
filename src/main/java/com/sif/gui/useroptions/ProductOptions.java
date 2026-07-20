@@ -13,5 +13,4 @@ public class ProductOptions implements ActionListener
 
 	JButton editProductBtn,searchProductBtn;    //editing a product includes adding,updating and deleting a product record
 
-    public JButton get
 }

@@ -7,9 +7,9 @@ import javax.swing.*;
 import java.awt.event.*;
 import sif.model.*;
 
-public class PurchasessModule 
+public class ProductsModule 
 {
-	AdminWindow ad ;
+	/*AdminWindow ad ;
 	
 	GetContainers gc = new GetContainers();
 	
@@ -27,5 +27,5 @@ public class PurchasessModule
 	  purchasesWindow = gc.getInternalFrame("Products",ad.desktopPane.getWidth(),iFrameHeight);
 	  purchasesWindow.setVisible(true);
 	  ad.desktopPane.add(purchasesWindow);
-	}
+	}*/
 }
