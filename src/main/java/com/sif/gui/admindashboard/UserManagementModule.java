@@ -62,7 +62,9 @@ public class UserManagementModule implements ActionListener
        userOptionsBtn.setForeground(Color.white);
 
        resetPasswordBtn = gp.createButton("Reset Password",Color.darkGray,16);
-       resetPasswordBtn.setForeground(Color.white);	  
+       resetPasswordBtn.setForeground(Color.white);	 
+       //for now we keep the reset password button disabled
+       resetPasswordBtn.setEnabled(false);	   
 
        //setting the bounds
        userOptionsBtn.setBounds(userManagementWindow.getX()+smallGap,userManagementWindow.getY()+smallGap,COMP_WDTH,COMP_HGHT);

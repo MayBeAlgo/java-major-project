@@ -8,7 +8,7 @@ import java.sql.*;
 import java.util.*;
 import sif.util.*;
 
-public class ProductOptions implements ActionListener
+public class ProductOptions 
 {
 
 	JButton editProductBtn,searchProductBtn;    //editing a product includes adding,updating and deleting a product record

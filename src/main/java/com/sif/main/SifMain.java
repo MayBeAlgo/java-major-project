@@ -1,3 +1,5 @@
+package sif.main;
+
 import sif.gui.*;
 import sif.database.*;
 

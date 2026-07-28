@@ -18,6 +18,7 @@ public class AdminWindow extends UserWindowTemplate implements ActionListener
 	private GeneralModule generalModule;
 	private InventoryModule inventoryModule;
 	private UserManagementModule userManagementModule;
+	private PurchasesModule purchasesModule;
 	
 	
 	//adminwindow elements
@@ -169,9 +170,16 @@ public class AdminWindow extends UserWindowTemplate implements ActionListener
 			 }
 		}
 		else if(selectedOption.equals("Purchases"))
-		{
-			//removeOtherFrames();
-			new PurchasesModule(this);
+		{	
+			if(purchasesModule ==null||purchasesModule.getInternalFrame().isClosed())
+			 {
+				 purchasesModule = new PurchasesModule(this);
+				  purchasesModule.showOnFront();
+			 }
+			 else
+			 {
+				 purchasesModule.showOnFront();
+			 }
 		}
 		else if(selectedOption.equals("Sales and transactions"))
 		{
@@ -188,10 +196,14 @@ public class AdminWindow extends UserWindowTemplate implements ActionListener
 			adminDashBoard.repaint();
 			adminDashBoard.revalidate();
 		}
-	}
-	private void removeOtherFrames()
-	{
-	
+		else if(selectedOption.equals("Log out"))
+		{
+			
+			if(JOptionPane.showConfirmDialog(null,"Are you sure? do you want to log out?")==JOptionPane.YES_OPTION)
+			{
+			adminDashBoard.dispose();
+			}
+		}
 	}
 
 	

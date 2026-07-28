@@ -79,6 +79,7 @@ public class InventoryService
 		}
 	    return table;	
 	}
+
 	public JTable totalProducts()
 	{
 		model  = new DefaultTableModel(totalProductcolumns,0);

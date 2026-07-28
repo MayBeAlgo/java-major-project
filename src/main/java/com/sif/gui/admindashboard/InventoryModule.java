@@ -74,6 +74,7 @@ public class InventoryModule  implements ActionListener
 		
 		updateStockBtn = gp.createButton("Update stock",Color.darkGray,16);
 		updateStockBtn.setForeground(Color.white);
+		updateStockBtn.setEnabled(false);
 		
 	    lowStockAlertBtn = gp.createButton("Low stock alert",Color.green,16);
 		lowStockAlertBtn.setForeground(Color.black);

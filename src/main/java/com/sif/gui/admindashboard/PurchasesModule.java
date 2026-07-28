@@ -28,4 +28,21 @@ public class PurchasesModule
 	  purchasesWindow.setVisible(true);
 	  ad.desktopPane.add(purchasesWindow);
 	}
+	public JInternalFrame getInternalFrame()
+	{
+		return purchasesWindow;
+	}
+	public void showOnFront()
+	{
+	 try
+	  {
+	  purchasesWindow.setSelected(true);   //focus
+	  }
+	  catch(Exception e)
+	  {
+		  e.printStackTrace();
+	  }
+	  purchasesWindow.toFront();
+	}
+	
 }

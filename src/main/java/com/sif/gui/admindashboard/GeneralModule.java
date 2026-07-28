@@ -13,6 +13,8 @@ public class GeneralModule implements ActionListener
 	AdminWindow ad ;
 	InventoryService inventoryService = new InventoryService();
 	SalesService salesService = new SalesService();
+	TableService tableService = new TableService();
+	
 	
 	GetContainers gc = new GetContainers();
 	GetComponents gp = new GetComponents();
@@ -27,7 +29,7 @@ public class GeneralModule implements ActionListener
 	final int bigGap = 64;
 	final int COMP_WDTH = 150;
 	final int COMP_HGHT = 32;
-	final int table_width = 600;
+    final int table_width = 800;
 	final int table_height = 500;
 	
 	//option items
@@ -49,8 +51,7 @@ public class GeneralModule implements ActionListener
 	  generalOptionWindow.setLayout(null);
 	  
 	  selectedOptionPanel = gc.getPanel(Color.gray);
-	  selectedOptionPanel.setBounds(generalOptionWindow.getX()+bigGap*3,generalOptionWindow.getY(),generalOptionWindow.getWidth()-generalOptionWindow.getX()+bigGap*3,generalOptionWindow.getHeight());
-	
+	  selectedOptionPanel.setBounds(generalOptionWindow.getX()+bigGap*3,generalOptionWindow.getY(),generalOptionWindow.getWidth()-generalOptionWindow.getX()+bigGap*2,generalOptionWindow.getHeight());
 	  
 	  generalOptionWindow.add(selectedOptionPanel);
 	  ad.desktopPane.add(generalOptionWindow);
@@ -106,16 +107,19 @@ public class GeneralModule implements ActionListener
 	private void totalPurchasesResponse()
 	{
         responseTable = inventoryService.totalPurchases();
+		tableService.enableSorting(responseTable);
 		addScrollPane();
 	}
 	private void totalProductsResponse()
 	{
 		responseTable = inventoryService.totalProducts();
+		tableService.enableSorting(responseTable);
 		addScrollPane();
 	}
 	private void totalSalesResponse()
 	{
 		responseTable = salesService.totalSales();
+		tableService.enableSorting(responseTable);
 		addScrollPane();
 		System.out.println("sales added to panel");
 	}
@@ -123,7 +127,7 @@ public class GeneralModule implements ActionListener
 	{
 		scrollPane = new JScrollPane(responseTable);
 		scrollPane.setVisible(true);
-		scrollPane.setBounds(0,bigGap,table_width,table_height);
+		scrollPane.setBounds(bigGap*2,bigGap,table_width,table_height);
 		selectedOptionPanel.add(scrollPane);
 		System.out.println(scrollPane.isVisible());
 	}

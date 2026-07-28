@@ -72,8 +72,8 @@ public class UserRecords implements ActionListener
 		bSave = gp.createButton("SAVE",Color.green,btnSize);
 		bClear = gp.createButton("CLEAR",Color.red,btnSize);
 		//bExit = gp.createButton("EXIT",Color.cyan,btnSize);
-		bSearch = gp.createButton("SEARCH",Color.gray,btnSize);
-		bUpdate = gp.createButton("UPDATE",Color.gray,btnSize);
+		bSearch = gp.createButton("SEARCH",Color.lightGray,btnSize);
+		bUpdate = gp.createButton("UPDATE",Color.lightGray,btnSize);
 
 	}
 	//TO create the essential components
