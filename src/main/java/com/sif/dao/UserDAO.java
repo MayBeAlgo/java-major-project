@@ -14,7 +14,10 @@ public class UserDAO
 	private static final String userTableName = "a_user_details";
 	private static final int usernameIndex = 2;
 	private static final int userroleIndex = 3;
-	private static boolean recordFound;
+	private static final int userIdIndex = 0;
+	private static final int passwordIndex = 1;
+	
+	private static boolean recordFound=false;
 	
 	public boolean loginInfo(User user)
 	{
@@ -29,7 +32,7 @@ public class UserDAO
 		retrivedData.clear();
 		}
 	}
-	private boolean getUserInfo(User user)
+	private void getUserInfo(User user)
 	{
 		try
 		{
@@ -37,7 +40,7 @@ public class UserDAO
 		retrivedData = rsa.getTableRecords();
 		System.out.println(retrivedData.get(user.getID()));
 		userRecord = retrivedData.get(user.getID());
-		if(userRecord!=null)
+		if(userRecord.get(userIdIndex).equals(user.getID()) && userRecord.get(passwordIndex).equals(user.getPassword()))
 		{
 		user.setName(userRecord.get(usernameIndex));
 		user.setRole(userRecord.get(userroleIndex));
@@ -52,6 +55,5 @@ public class UserDAO
 		{
 			e.printStackTrace();
 		}
-		return recordFound;
 	}
 }

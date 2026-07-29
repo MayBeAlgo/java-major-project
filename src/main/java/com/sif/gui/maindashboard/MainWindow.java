@@ -113,7 +113,7 @@ public class MainWindow extends LoginInterface implements ActionListener
 			}
 			else
 			{
-				JOptionPane.showMessageDialog(null,"User not found ,enter valid info");
+				JOptionPane.showMessageDialog(null,"incorrect id or password !!,enter valid info");
 			}
 			}catch(Exception e3)
 			{
